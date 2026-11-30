@@ -74,7 +74,6 @@ export const IMAGENS: Entrada[] = [
     composicao: 'dois',
   },
   {
-    // Falta captura: o feed da conta de teste mostra publicações de centros reais.
     id: 'feed',
     estado: 'rascunho',
     frase: 'Tudo o que *acontece* no centro',
@@ -97,7 +96,7 @@ export const IMAGENS: Entrada[] = [
   {
     id: 'qr',
     estado: 'rascunho',
-    // Na app, o botão central LÊ o QR do centro (abre a câmara). Falta uma captura apresentável.
+    // A captura do QR foi composta: o quadro real sobre a página inicial do BMS DEMO, sem dados de outros centros.
     frase: 'Lê o *QR* e entra',
     subtitulo: 'Aponta a câmara ao código do centro e está feito',
     captura: 'qr.png',
