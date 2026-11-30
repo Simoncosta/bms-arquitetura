@@ -2,7 +2,7 @@
 // antes e o depois, e a lista do que muda. O conteúdo está todo em marcos.ts.
 //
 //   ?ver=antes-depois            → o primeiro marco
-//   ?ver=antes-depois&marco=site → um marco em particular
+//   ?ver=antes-depois&marco=site → um marco em particular (&vista=pagina abre já essa vista)
 // Teclas: ← → mudam de marco · 1 2 3 mudam de vista.
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -63,7 +63,7 @@ function Cortina({ vista }: { vista: Vista }) {
   return (
     <div
       ref={caixa}
-      className={`ad-cortina ad-${vista.formato}`}
+      className={`ad-cortina ad-f-${vista.formato}`}
       onPointerDown={(e) => {
         pos.stop();
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -111,7 +111,7 @@ function LadoALado({ vista, depois }: { vista: Vista; depois?: ReactNode }) {
   };
 
   return (
-    <div className={`ad-lado ad-${vista.formato}`}>
+    <div className={`ad-lado ad-f-${vista.formato}`}>
       <figure>
         <span className="ad-chip antes">Antes</span>
         <div ref={a} className="ad-rolo" onScroll={() => sincronizar(a.current, b.current)}>
@@ -176,7 +176,7 @@ function marcoDoEndereco(): number {
 
 export function AntesDepois() {
   const [indice, setIndice] = useState(marcoDoEndereco);
-  const [vistaId, setVistaId] = useState(MARCOS[indice].vistas[0].id);
+  const [vistaId, setVistaId] = useState(() => new URLSearchParams(window.location.search).get('vista') ?? MARCOS[indice].vistas[0].id);
   const marco = MARCOS[indice];
   const vista = marco.vistas.find((v) => v.id === vistaId) ?? marco.vistas[0];
 

@@ -68,8 +68,8 @@
   box-shadow: 0 0 0 1px var(--borda), 0 30px 80px rgb(0 0 0 / 0.45); outline: none;
 }
 .ad-cortina:focus-visible { box-shadow: 0 0 0 2px var(--lima), 0 30px 80px rgb(0 0 0 / 0.45); }
-.ad-cortina.ad-pc { width: 100%; max-width: min(100%, calc((100vh - 300px) * 1.6)); aspect-ratio: 1.6; }
-.ad-cortina.ad-tel { height: min(70vh, 760px); aspect-ratio: 0.46; border-radius: 34px; }
+.ad-cortina.ad-f-pc { width: 100%; max-width: min(100%, calc((100vh - 300px) * 1.6)); aspect-ratio: 1.6; }
+.ad-cortina.ad-f-tel { height: min(70vh, 760px); aspect-ratio: 0.46; border-radius: 34px; }
 .ad-cortina img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; pointer-events: none; }
 .ad-cortina-depois { position: absolute; inset: 0; }
 .ad-cortina-linha { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--lima); z-index: 2; box-shadow: 0 0 18px rgb(205 242 43 / 0.6); }
@@ -109,7 +109,7 @@
 .ad-nota { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--borda); font-size: 13px; line-height: 1.5; color: var(--suave); }
 
 @media (max-width: 1280px) {
-  .ad-corpo { grid-template-columns: 1fr; }
+  .ad-corpo { grid-template-columns: 1fr; flex: none; } /* numa coluna, o corpo cresce e a página desloca-se */
   .ad-marcos { flex-direction: row; flex-wrap: wrap; }
   .ad-marcos button { flex: 1 1 200px; }
   .ad-dica { display: none; }
