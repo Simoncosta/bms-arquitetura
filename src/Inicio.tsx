@@ -1,8 +1,8 @@
-// O ecrã de entrada: escolher a apresentação. Teclas 1 a 4, ou clique.
+// O ecrã de entrada: escolher a apresentação. Teclas 1 a 5, ou clique.
 
 import { useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Boxes, BrainCircuit, Construction, Smartphone } from 'lucide-react';
+import { Boxes, BrainCircuit, Columns2, Construction, Smartphone } from 'lucide-react';
 import './inicio.css';
 
 export const APRESENTACOES = [
@@ -37,6 +37,14 @@ export const APRESENTACOES = [
     subtitulo: 'As capturas da App Store e da Google Play, para os clientes dos centros',
     cor: '#cdf22b',
     Icone: Smartphone,
+  },
+  {
+    id: 'antes-depois',
+    numero: 5,
+    titulo: 'Antes e depois',
+    subtitulo: 'Os marcos da nova BMS lado a lado: o site, a loja e a app',
+    cor: '#cdf22b',
+    Icone: Columns2,
   },
 ] as const;
 
@@ -87,7 +95,7 @@ export function Inicio() {
             </motion.button>
           ))}
         </div>
-        <p className="inicio-dica">1 a 4 para escolher · M abre o menu dentro de cada apresentação · F ecrã inteiro</p>
+        <p className="inicio-dica">1 a 5 para escolher · M abre o menu dentro de cada apresentação · F ecrã inteiro</p>
       </main>
     </div>
   );

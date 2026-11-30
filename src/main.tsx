@@ -16,6 +16,7 @@ import { Mapa } from './cerebro/Mapa.tsx';
 import { ApresentadorDoCerebro } from './cerebro/Apresentador.tsx';
 import { Obra, ApresentadorDaObra } from './obra/Obra.tsx';
 import { ImagensLoja } from './imagens-loja/ImagensLoja.tsx';
+import { AntesDepois } from './antes-depois/AntesDepois.tsx';
 
 const params = new URLSearchParams(window.location.search);
 const ver = params.get('ver');
@@ -28,9 +29,18 @@ if (params.has('estatico')) MotionGlobalConfig.skipAnimations = true;
 //   ?ver=cerebro     → o mapa do cérebro
 //   ?ver=obra        → A Obra: onde estamos e para onde vamos
 //   ?ver=loja        → as imagens da App Store e da Google Play (não é uma apresentação; ver src/imagens-loja)
+//   ?ver=antes-depois → os marcos da nova BMS lado a lado: site, loja e app (ver src/antes-depois)
 //   sem nada         → o ecrã de entrada, para escolher
 // Com &apresentador=1, a janela do apresentador de cada uma (tecla P).
 function escolher(): ReactNode {
+  if (ver === 'antes-depois') {
+    return (
+      <>
+        <AntesDepois />
+        <MenuLateral atual="antes-depois" />
+      </>
+    );
+  }
   if (ver === 'loja') {
     // No tamanho real (&imagem=) vai sem menu: é o que o exportar.mjs fotografa.
     if (params.has('imagem')) return <ImagensLoja />;
