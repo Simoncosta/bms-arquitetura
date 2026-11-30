@@ -4,7 +4,7 @@
 // As imagens vivem em public/ e escrevem-se aqui a partir da raiz (ex.: '/antes-depois/site-novo-pc.webp').
 // Se uma imagem ainda não existir, aparece um ecrã de espera com o nome do ficheiro que falta.
 
-export type Formato = 'pc' | 'tel' | 'pagina';
+export type Formato = 'pc' | 'tel' | 'pagina' | 'loja';
 
 export type Vista = {
   id: string;
@@ -12,8 +12,6 @@ export type Vista = {
   formato: Formato;
   antes: string;
   depois: string;
-  /** Enquanto a imagem do depois não chega, mostra-se isto no lugar dela. */
-  depoisProvisorio?: 'serie-da-loja';
 };
 
 export type Marco = {
@@ -55,26 +53,20 @@ export const MARCOS: Marco[] = [
     id: 'loja',
     kicker: 'A loja',
     titulo: 'App Store e Google Play',
-    resumo: 'A ficha da app passa a falar para os clientes dos centros, com ecrãs reais da app nova.',
-    estado: 'a-caminho',
+    resumo: 'Das capturas soltas da app antiga para imagens que falam com o cliente do centro.',
+    estado: 'pronto',
     vistas: [
-      {
-        id: 'ficha',
-        nome: 'Ficha da loja',
-        formato: 'tel',
-        antes: '/antes-depois/loja-antes.webp',
-        depois: '/antes-depois/loja-depois.webp',
-        depoisProvisorio: 'serie-da-loja',
-      },
+      // O antes é a faixa de imagens da ficha de hoje na App Store; o depois são as imagens novas (opção 4).
+      { id: 'ficha', nome: 'Ficha da loja', formato: 'loja', antes: '/antes-depois/loja-antes.webp', depois: '' },
     ],
     oQueMuda: [
-      'Fala para quem descarrega: o cliente do centro (o site fala para os centros e gestores).',
-      'Uma imagem, uma frase, um benefício: marcar aulas, treino, alimentação, evolução, feed, assistente e QR.',
-      'Ecrãs reais da app nova, numa moldura de telemóvel desenhada por nós.',
-      'As mesmas cores e a mesma letra do site e da app.',
-      'Nos tamanhos atuais da Apple (6,9″ e 6,3″) e da Google (9:16), prontos a publicar.',
+      'Antes: nove capturas soltas da app antiga, a começar pelo ecrã de entrada e pelo início de sessão.',
+      'Depois: oito imagens, cada uma com uma frase e um benefício para quem descarrega, o cliente do centro.',
+      'A app nova no lugar da antiga, numa moldura de telemóvel desenhada por nós.',
+      'A mesma comunicação do site e da app: sai o vermelho, entram a lima, a tinta e o papel.',
+      'Nos tamanhos atuais da Apple (6,9″ e 6,3″) e da Google (9:16), prontas a publicar.',
     ],
-    nota: 'Falta a foto da loja de hoje (loja-antes.webp) e, depois de publicar, a da loja nova (loja-depois.webp). Até lá, o depois mostra as imagens novas.',
+    nota: 'As imagens novas ainda não estão publicadas na loja; geram-se e descarregam-se na opção 4.',
   },
   {
     id: 'agenda',

@@ -128,10 +128,9 @@ function LadoALado({ vista, depois }: { vista: Vista; depois?: ReactNode }) {
   );
 }
 
-/** Enquanto a foto da loja nova não chega: as imagens novas, reduzidas, uma ao lado da outra. */
-function SerieDaLoja() {
+/** As imagens novas da loja (as da opção 4), reduzidas e numa linha, como aparecem na ficha. */
+function SerieDaLoja({ altura }: { altura: number }) {
   const preset = PRESETS[0];
-  const altura = 280;
   const escala = altura / preset.altura;
   return (
     <div className="ad-serie">
@@ -146,33 +145,26 @@ function SerieDaLoja() {
   );
 }
 
-/** A loja: o antes é uma foto da ficha; o depois é a foto da ficha nova ou, até lá, a série nova. */
+/** A loja: em cima, as imagens da ficha de hoje; em baixo, as novas. Uma evolução, não uma cortina. */
 function VistaDaLoja({ vista }: { vista: Vista }) {
-  const [semDepois, setSemDepois] = useState(false);
   return (
     <div className="ad-loja">
-      <figure className="ad-loja-antes">
-        <span className="ad-chip antes">Antes</span>
-        <div className="ad-loja-foto">
+      <section>
+        <span className="ad-rotulo antes">Antes · a ficha de hoje</span>
+        <div className="ad-loja-antes">
           <ImagemOuEspera src={vista.antes} rotulo="A loja de hoje" />
         </div>
-      </figure>
-      <figure className="ad-loja-depois">
-        <span className="ad-chip depois">Depois{semDepois ? ' · as imagens novas' : ''}</span>
-        {semDepois ? (
-          <SerieDaLoja />
-        ) : (
-          <div className="ad-loja-foto">
-            <ImagemOuEspera src={vista.depois} rotulo="A loja nova" onFalta={() => setSemDepois(true)} />
-          </div>
-        )}
-      </figure>
+      </section>
+      <section>
+        <span className="ad-rotulo depois">Depois · as imagens novas</span>
+        <SerieDaLoja altura={290} />
+      </section>
     </div>
   );
 }
 
 function Visor({ vista }: { vista: Vista }) {
-  if (vista.depoisProvisorio === 'serie-da-loja') return <VistaDaLoja vista={vista} />;
+  if (vista.formato === 'loja') return <VistaDaLoja vista={vista} />;
   if (vista.formato === 'pagina') return <LadoALado vista={vista} />;
   return <Cortina vista={vista} />;
 }
