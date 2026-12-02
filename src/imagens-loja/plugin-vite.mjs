@@ -17,13 +17,14 @@ export function imagensDaLoja() {
         const largura = Number(pedido.searchParams.get('largura'));
         const altura = Number(pedido.searchParams.get('altura'));
         const preset = pedido.searchParams.get('preset') ?? '';
+        const lingua = pedido.searchParams.get('lingua') ?? 'pt';
         const nome = (pedido.searchParams.get('nome') ?? `${imagem}-${preset}`).replace(/[^\w.-]/g, '');
         const falhar = (codigo, msg) => {
           res.statusCode = codigo;
           res.setHeader('Content-Type', 'text/plain; charset=utf-8');
           res.end(msg);
         };
-        if (!/^[\w-]+$/.test(imagem) || !/^[\w-]+$/.test(preset) || !(largura > 0 && altura > 0 && largura <= 4000 && altura <= 4000)) {
+        if (!/^[\w-]+$/.test(imagem) || !/^[\w-]+$/.test(preset) || !/^[a-z]{2}$/.test(lingua) || !(largura > 0 && altura > 0 && largura <= 4000 && altura <= 4000)) {
           return falhar(400, 'Pedido inválido.');
         }
         const chrome = encontrarChrome();
@@ -33,7 +34,7 @@ export function imagensDaLoja() {
         const ficheiro = join(pasta, 'imagem.png');
         try {
           const origem = `http://${req.headers.host}`;
-          const ok = await fotografar(chrome, `${origem}/?ver=loja&imagem=${imagem}&preset=${preset}`, largura, altura, ficheiro);
+          const ok = await fotografar(chrome, `${origem}/?ver=loja&imagem=${imagem}&preset=${preset}&lingua=${lingua}`, largura, altura, ficheiro);
           if (!ok) return falhar(500, 'O Chrome não conseguiu gravar a imagem.');
           const png = lerPng(ficheiro);
           if (png.largura !== largura || png.altura !== altura || png.alfa) {

@@ -2,7 +2,7 @@
 // Tudo se mede em unidades do contentor (cqw/cqh), por isso a mesma imagem serve aos três formatos.
 
 import { useState, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react';
-import type { Entrada } from './conteudo.ts';
+import type { Entrada, Lingua } from './conteudo.ts';
 import type { Preset } from './marca.ts';
 import { urlDaCaptura } from './capturas.ts';
 import './loja.css';
@@ -86,11 +86,13 @@ export function Telemovel({ captura, className = '', style }: { captura: string;
   );
 }
 
-export function Imagem({ entrada, preset }: { entrada: Entrada; preset: Preset }) {
+export function Imagem({ entrada, preset, lingua = 'pt' }: { entrada: Entrada; preset: Preset; lingua?: Lingua }) {
   const { fundo, composicao } = entrada;
+  const texto = entrada.textos[lingua];
   return (
     <div
       className={`li-imagem li-fundo-${fundo} li-comp-${composicao}`}
+      lang={lingua}
       style={{ width: preset.largura, height: preset.altura }}
     >
       <div className="li-decor" aria-hidden>
@@ -101,8 +103,8 @@ export function Imagem({ entrada, preset }: { entrada: Entrada; preset: Preset }
 
       <div className="li-texto">
         {composicao === 'abertura' && <span className="li-logo" role="img" aria-label="BMS" />}
-        <h1>{comDestaque(entrada.frase)}</h1>
-        <p>{entrada.subtitulo}</p>
+        <h1>{comDestaque(texto.frase)}</h1>
+        <p>{texto.subtitulo}</p>
       </div>
 
       <div className="li-palco">

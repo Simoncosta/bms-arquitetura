@@ -4,10 +4,11 @@
 //   ?ver=loja                               → a série completa, lado a lado, como aparece na loja
 //   ?ver=loja&preset=android                → idem, noutro formato
 //   ?ver=loja&imagem=aulas&preset=android   → só essa imagem no tamanho real (é o que o exportar.mjs fotografa)
+//   &lingua=en | es                         → em inglês ou espanhol (por omissão, português)
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Download } from 'lucide-react';
-import { IMAGENS, type Entrada } from './conteudo.ts';
+import { IMAGENS, LINGUAS, type Entrada, type Lingua } from './conteudo.ts';
 import { PRESETS, type Preset } from './marca.ts';
 import { urlDaCaptura } from './capturas.ts';
 import { Imagem } from './Imagem.tsx';
@@ -18,6 +19,10 @@ const params = new URLSearchParams(window.location.search);
 
 function presetDoEndereco(): Preset {
   return PRESETS.find((p) => p.id === params.get('preset')) ?? PRESETS[0];
+}
+
+function linguaDoEndereco(): Lingua {
+  return LINGUAS.find((l) => l.id === params.get('lingua'))?.id ?? 'pt';
 }
 
 /** Uma imagem reduzida para caber na altura pedida, sem perder o desenho do tamanho real. */
@@ -33,15 +38,15 @@ function Miniatura({ children, preset, altura }: { children: ReactNode; preset: 
 const PODE_DESCARREGAR = import.meta.env.DEV; // o PNG é gerado pelo servidor do pnpm dev (plugin-vite.mjs)
 
 /** Botão só com ícone, no canto da imagem: pede o PNG exato ao servidor e descarrega-o. */
-function BotaoDescarregar({ entrada, posicao, preset }: { entrada: Entrada; posicao: number; preset: Preset }) {
+function BotaoDescarregar({ entrada, posicao, preset, lingua }: { entrada: Entrada; posicao: number; preset: Preset; lingua: Lingua }) {
   const [estado, setEstado] = useState<'pronto' | 'a-gerar' | 'erro'>('pronto');
-  const nome = `${String(posicao).padStart(2, '0')}-${entrada.id}-${preset.id}`;
+  const nome = `${String(posicao).padStart(2, '0')}-${entrada.id}-${preset.id}-${lingua}`;
 
   async function descarregar() {
     if (estado === 'a-gerar') return;
     setEstado('a-gerar');
     try {
-      const q = new URLSearchParams({ imagem: entrada.id, preset: preset.id, largura: String(preset.largura), altura: String(preset.altura), nome });
+      const q = new URLSearchParams({ imagem: entrada.id, preset: preset.id, lingua, largura: String(preset.largura), altura: String(preset.altura), nome });
       const r = await fetch(`/__loja/png?${q}`);
       if (!r.ok) throw new Error(await r.text());
       const url = URL.createObjectURL(await r.blob());
@@ -151,7 +156,7 @@ function ModoExportacao({ id }: { id: string }) {
   if (!entrada) return <p style={{ color: '#fff', padding: 40 }}>Não há nenhuma imagem com o id «{id}».</p>;
   return (
     <div className="lp-exportacao">
-      <Imagem entrada={entrada} preset={presetDoEndereco()} />
+      <Imagem entrada={entrada} preset={presetDoEndereco()} lingua={linguaDoEndereco()} />
     </div>
   );
 }
@@ -159,13 +164,15 @@ function ModoExportacao({ id }: { id: string }) {
 export function ImagensLoja() {
   const soUma = params.get('imagem');
   const [preset, setPreset] = useState<Preset>(presetDoEndereco);
+  const [lingua, setLingua] = useState<Lingua>(linguaDoEndereco);
   const [altura, setAltura] = useState(560);
 
   useEffect(() => {
     const url = new URL(window.location.href);
     url.searchParams.set('preset', preset.id);
+    url.searchParams.set('lingua', lingua);
     window.history.replaceState(null, '', url);
-  }, [preset]);
+  }, [preset, lingua]);
 
   if (soUma) return <ModoExportacao id={soUma} />;
 
@@ -184,6 +191,13 @@ export function ImagensLoja() {
           <p>Para os clientes dos centros, na App Store e na Google Play. Uma imagem, uma frase, um benefício.</p>
         </div>
         <div className="lp-controlos">
+          <div className="lp-linguas" role="tablist" aria-label="Língua">
+            {LINGUAS.map((l) => (
+              <button key={l.id} role="tab" aria-selected={l.id === lingua} className={l.id === lingua ? 'ativo' : ''} onClick={() => setLingua(l.id)} title={l.nome}>
+                {l.id.toUpperCase()}
+              </button>
+            ))}
+          </div>
           <div className="lp-separadores" role="tablist">
             {PRESETS.map((p) => (
               <button key={p.id} role="tab" aria-selected={p.id === preset.id} className={p.id === preset.id ? 'ativo' : ''} onClick={() => setPreset(p)}>
@@ -221,9 +235,9 @@ export function ImagensLoja() {
           <figure key={entrada.id} className="lp-item">
             <div className="lp-cartao">
               <Miniatura preset={preset} altura={altura}>
-                <Imagem entrada={entrada} preset={preset} />
+                <Imagem entrada={entrada} preset={preset} lingua={lingua} />
               </Miniatura>
-              {PODE_DESCARREGAR && <BotaoDescarregar entrada={entrada} posicao={i + 1} preset={preset} />}
+              {PODE_DESCARREGAR && <BotaoDescarregar entrada={entrada} posicao={i + 1} preset={preset} lingua={lingua} />}
             </div>
             <figcaption>
               <span className="lp-numero">{String(i + 1).padStart(2, '0')}</span>
@@ -231,7 +245,7 @@ export function ImagensLoja() {
               <span className="lp-meta">
                 {entrada.fundo} · {entrada.composicao}
               </span>
-              <a href={`?ver=loja&imagem=${entrada.id}&preset=${preset.id}`} target="_blank" rel="noreferrer">
+              <a href={`?ver=loja&imagem=${entrada.id}&preset=${preset.id}&lingua=${lingua}`} target="_blank" rel="noreferrer">
                 tamanho real ↗
               </a>
             </figcaption>

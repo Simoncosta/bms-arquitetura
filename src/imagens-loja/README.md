@@ -9,14 +9,13 @@ pnpm install
 pnpm dev
 ```
 
-Abre `http://localhost:5173/?ver=loja` (ou carrega no 4 no ecrã de entrada). Vês a série completa lado a lado, como aparece na loja. Em cima escolhes o formato (iPhone 6,9″, iPhone 6,3″, Android) e o tamanho da pré-visualização.
+Abre `http://localhost:5173/?ver=loja` (ou carrega no 4 no ecrã de entrada). Vês a série completa lado a lado, como aparece na loja. Em cima escolhes a língua (PT, EN, ES), o formato (iPhone 6,9″, iPhone 6,3″, Android) e o tamanho da pré-visualização.
 
 ## Mudar os textos
 
 Tudo está em **`conteudo.ts`**, uma entrada por imagem e pela ordem da loja:
 
-- `frase`: a frase principal. Uma palavra entre `*asteriscos*` fica em destaque.
-- `subtitulo`: uma linha com o benefício.
+- `textos`: a frase e o subtítulo em português (`pt`), inglês (`en`) e espanhol (`es`). Na frase, uma palavra entre `*asteriscos*` fica em destaque.
 - `captura` (e `captura2` na composição `dois`): o nome do ficheiro em `capturas/`.
 - `fundo`: `escuro`, `claro` ou `lima`.
 - `composicao`: `abertura` (com o logótipo), `centrado`, `inclinado` ou `dois`.
@@ -41,16 +40,16 @@ Larga os ecrãs da app nova em **`capturas/`** (PNG, JPG ou WebP), com o nome qu
 
 **Uma a uma:** passa o rato por cima de uma imagem e carrega no ícone de download, no canto superior direito. Recebes o PNG do formato escolhido, no tamanho exato e sem transparência. Leva uns segundos e o ícone pisca enquanto é gerado. O botão só existe com o `pnpm dev`, porque é o servidor que gera o PNG.
 
-**Todas de uma vez:** com o `pnpm dev` a correr, abre outro terminal:
+**Todas de uma vez**, nas três línguas: com o `pnpm dev` a correr, abre outro terminal. Junta `--zip` para no fim ficar tudo em `exportadas/imagens-loja-bms.zip`.
 
 ```bash
 pnpm loja:exportar
 ```
 
-Para exportar só um formato:
+Para exportar só uma língua ou um formato (podem juntar-se):
 
 ```bash
-pnpm loja:exportar android
+pnpm loja:exportar en android
 ```
 
 Se o projeto estiver noutra porta:
@@ -59,7 +58,7 @@ Se o projeto estiver noutra porta:
 pnpm loja:exportar --url=http://localhost:5174
 ```
 
-Os ficheiros saem em `exportadas/<formato>/01-abertura.png`, … com o tamanho exato e sem transparência. No fim, o script confirma cada um. Esta pasta não vai para o git.
+Os ficheiros saem em `exportadas/<língua>/<formato>/01-abertura.png`, … com o tamanho exato e sem transparência. No fim, o script confirma cada um. Esta pasta não vai para o git.
 
 O script precisa do **Google Chrome** instalado. Usa-o sem janela para fotografar cada imagem no tamanho real, com a mesma letra do ecrã, sem instalar mais nada. Noutro sítio, indica o caminho com `CHROME=/caminho/do/chrome`.
 

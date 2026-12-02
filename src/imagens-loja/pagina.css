@@ -20,6 +20,9 @@
 .lp-separadores button span { font-size: 12px; color: #a3a19c; }
 .lp-separadores button.ativo { background: #cdf22b; color: #08090b; }
 .lp-separadores button.ativo span { color: #08090b; opacity: 0.7; }
+.lp-linguas { display: flex; gap: 4px; background: #16171a; border: 1px solid #2c2d31; border-radius: 14px; padding: 5px; }
+.lp-linguas button { min-width: 48px; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: #faf8f3; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; }
+.lp-linguas button.ativo { background: #cdf22b; color: #08090b; }
 .lp-zoom { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #a3a19c; }
 .lp-zoom input { accent-color: #cdf22b; width: 160px; }
 
